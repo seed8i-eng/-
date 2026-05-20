@@ -1,0 +1,38 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Represents a user in the marketing platform",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique Firebase Auth UID" },
+        "email": { "type": "string", "description": "User email" },
+        "balance": { "type": "number", "description": "Current USDT balance" },
+        "completedTasks": { "type": "number", "description": "Total number of completed tasks" },
+        "vipLevel": { "type": "number", "description": "Current VIP level (1-5)" },
+        "role": { "type": "string", "enum": ["user", "admin"], "description": "User role" },
+        "lastTaskAt": { "type": "string", "format": "date-time", "description": "Timestamp of the last task completion" }
+      },
+      "required": ["uid", "balance", "completedTasks", "vipLevel", "role"]
+    },
+    "AppSetting": {
+      "title": "AppSetting",
+      "description": "Global application settings",
+      "type": "object",
+      "properties": {
+        "usdtWalletAddress": { "type": "string", "description": "The admin's USDT wallet address for deposits" }
+      },
+      "required": ["usdtWalletAddress"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile and balance data"
+    },
+    "/settings/global": {
+      "schema": "AppSetting",
+      "description": "Global settings like wallet address"
+    }
+  }
+}

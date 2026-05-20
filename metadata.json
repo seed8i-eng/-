@@ -1,0 +1,8 @@
+{
+  "name": "Remix: فلوسنا",
+  "description": "A \" فلوسنا \" platform where users complete tasks to earn USDT. Features a mobile-responsive dashboard and a secure admin panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
